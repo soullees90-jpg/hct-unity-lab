@@ -1,7 +1,7 @@
-# hct-unity-lab
+# HCT Unity Lab
 
-[건설용 호이스트 움직이기 실습 열기](https://soullees90-jpg.github.io/hct-unity-lab/)
+[굴삭기와 덤프트럭의 협력 강화학습](https://soullees90-jpg.github.io/hct-unity-lab/)
 
-Unity 6.0 LTS로 건설용 호이스트를 제어하는 한국어 실습입니다. 사이트에서 데모를 실행하고 시작 프로젝트와 완성 프로젝트를 내려받을 수 있습니다.
+Unity ML-Agents로 터파기 현장을 구성하고 두 장비를 학습시키는 7단계 실습입니다. 강의 원본과 장비 모델은 수업에서 별도로 제공합니다.
 
-[강의 원고와 Docusaurus 소스](https://github.com/soullees90-jpg/hct-unity-lab/tree/source)에서 내용을 편집하세요. 이 브랜치에는 GitHub Pages에서 제공하는 빌드 결과물이 있습니다.
+[강의 원고와 Docusaurus 소스](https://github.com/soullees90-jpg/hct-unity-lab/tree/source)에서 실습 내용을 편집합니다. 이 브랜치에는 GitHub Pages용 빌드 결과물이 있습니다.
