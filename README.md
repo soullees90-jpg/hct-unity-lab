@@ -1,6 +1,6 @@
 # HCT Unity Lab
 
-한국어 Docusaurus 수업 사이트입니다. 첫 강의는 건설용 호이스트의 층 호출, 등속 이동, 정지 위치와 운행 시간 검증을 다룹니다.
+Unity ML-Agents를 사용하는 굴삭기와 덤프트럭의 협력 강화학습 수업입니다. 수업 원본과 공유 주소는 저장소에 포함하지 않습니다.
 
 ## 개발과 미리보기
 
@@ -24,12 +24,8 @@ npm start
 
 ## 강의 편집
 
-- 강의 본문은 `docs/hoist/`의 MDX 파일입니다.
+- 강의 본문은 `docs/rl/`의 MDX 파일입니다.
 - 단계의 순서와 요약은 `sidebars.js`와 `src/components/Lab.jsx`에서 편집합니다.
 - 홈 화면은 `src/pages/index.jsx`, 스타일은 `src/css/custom.css`에 있습니다.
-- 브라우저 데모는 `static/lab/hoist.html`에 있습니다.
-- 완료 표시는 각 학생의 브라우저에 저장됩니다.
-
-## Unity 예제
-
-메뉴 HCT Lab → Create Hoist Scene이 실습 장면을 생성합니다. 시작본에는 빈 호출 함수와 미연결 패널이 있습니다. 완성본에는 이동 코드와 패널 참조가 들어 있습니다. Unity 스크립트 수정 뒤 `python scripts/package-unity.py`로 다운로드 ZIP 두 개를 갱신하세요. 이동 코드가 바뀌면 3단계의 코드 예제도 갱신하세요.
+- 브라우저 데모는 `src/components/SiteDemo.jsx`에 있습니다.
+- Windows Python 의존성 파일은 `static/files/requirements-win.txt`에 있습니다. 수정 시 setup.mdx에도 반영합니다.

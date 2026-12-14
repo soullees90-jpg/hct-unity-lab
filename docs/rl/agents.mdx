@@ -1,0 +1,69 @@
+---
+title: 두 장비를 에이전트로 설정하기
+sidebar_label: 04. 에이전트 설정
+description: 두 장비를 에이전트로 설정하기 | Unity ML-Agents 터파기 협력 강화학습 실습
+---
+
+import {Check, Inspector} from '@site/src/components/Lab';
+
+**에이전트**는 주변을 관측하고 다음 행동을 선택하는 주체입니다. 굴삭기와 덤프트럭에는 서로 다른 정책을 연결합니다.
+
+## 1. 모델 가져오기
+
+1. `0807RL` 안의 `Artfabber-…zip`을 풉니다. `Artfabber/3D ModelsVehicles` 아래에 건설 장비 패키지가 있습니다.
+2. 파일명이 `AF Construction Pack1.unitypackage.gz`라면 복사본에서 마지막 `.gz`만 지워 `AF Construction Pack1.unitypackage`로 만듭니다. 이 파일 자체가 Unity 패키지 형식입니다.
+3. **Assets → Import Package → Custom Package…**에서 패키지를 선택하고 **Import**를 누릅니다.
+4. `Assets/AF Construction Pack1/Vehicles`에서 `Excavator`와 `DumpTruck` 모델을 하나씩 Hierarchy로 끕니다. 두 장비 모두 Scale의 X, Y, Z를 `0.04`로 지정합니다.
+
+## 2. 컴포넌트 추가
+
+굴삭기에는 `Excavator`, 트럭에는 `DumpTruck` 스크립트를 붙입니다. 각 장비에 **Rigidbody, Box Collider, Behavior Parameters, Decision Requester**가 하나씩 있는지 확인하고 빠진 것만 추가합니다. 장비 스크립트 자체가 Agent를 상속하므로 별도 Agent 컴포넌트를 추가할 필요가 없습니다.
+
+- **Decision Requester**에서 Decision Period를 `5`로 두고 Take Actions Between Decisions를 켭니다.
+- **Max Step**은 `5000`으로 설정합니다. 스크립트에도 같은 이름으로 표시되는 필드가 있으면 두 값 모두 `5000`으로 맞춥니다.
+- **Action Cooldown**은 `0.2`초입니다. 입력 간격이 너무 짧으면 다음 입력이 무시됩니다.
+
+## 3. 관측과 행동 연결
+
+아래에서 장비 이름을 눌러 각각의 Inspector 설정을 확인하세요. Behavior Name은 대소문자까지 YAML과 같아야 합니다.
+
+<Inspector/>
+
+:::info 강의 화면과 다른 Space Size
+강의 화면에는 각각 9와 8이 표시되지만 수업용 두 C# 파일은 각각 7개의 스칼라를 보냅니다. 아래 표에서 `CollectObservations()`의 실제 순서대로 세어 보세요.
+:::
+
+| 순서 | 굴삭기 | 덤프트럭 |
+| --- | --- | --- |
+| 1~2 | 자신의 X, Z ÷ 5 | 자신의 X, Z ÷ 5 |
+| 3 | 회전 각도 ÷ 360 | 회전 각도 ÷ 360 |
+| 4 | 현재 셀 상태 번호 | 적재 여부 |
+| 5 | 트럭 X ÷ 5 | 하차 필요 여부 |
+| 6 | 트럭 Z ÷ 5 | 굴삭기 X ÷ 5 |
+| 7 | 트럭 적재 여부 | 굴삭기 Z ÷ 5 |
+
+행동은 매번 0~5 중 하나를 선택합니다. 따라서 **Discrete Branches는 1**, **Branch 0 Size는 6**입니다.
+
+## 4. 키보드로 한 번 운반하기
+
+두 장비의 Behavior Type을 잠시 **Heuristic Only**로 바꾸고 Play를 누른 뒤 **Game** 창에 초점을 둡니다. 이 실습 코드는 `Input.GetKey`를 사용하므로 입력이 안 되면 Player 설정의 Active Input Handling에서 기존 Input Manager를 사용할 수 있는지 확인하세요.
+
+| 번호 | 행동 | 굴삭기 | 덤프트럭 |
+| --- | --- | --- | --- |
+| 0 | 대기 | 입력 없음 | 입력 없음 |
+| 1 / 2 | 좌회전 / 우회전 | A / D | ← / → |
+| 3 / 4 | 전진 / 후진 | W / S | ↑ / ↓ |
+| 5 | 굴착 / 하차 | E | Space |
+
+두 장비는 `(2, 2)`에서 겹쳐 출발합니다. 시작 방향에서 전진은 +X입니다. 키를 길게 누르면 여러 칸 움직일 수 있으니 한 번씩 짧게 누르세요.
+
+1. 굴삭기는 **S, S, D, W, W** 순서로 움직여 `(0, 0)`에 둡니다.
+2. 트럭은 **↓, ↓, →, ↑, ↑** 순서로 같은 칸에 둡니다.
+3. 굴삭기의 **E**를 한 번 누릅니다. 토사가 한 단계 낮아지고 색이 어두워집니다.
+4. 트럭은 **↓, ↓, ←, ↑, ↑**로 복귀합니다. 하차장에 들어가면 자동으로 짐을 내리므로 Space를 누를 필요가 없습니다.
+
+**완료 기준** · 첫 굴착과 복귀를 확인합니다. Play를 끄고 두 장비를 **Default**로 되돌린 뒤 장면을 저장하세요.
+
+참고 자료 · 강화학습 실습 52~62쪽, 두 스크립트의 `Heuristic()`, `TryMove()`, `OnActionReceived()`
+
+<Check id="agents"/>

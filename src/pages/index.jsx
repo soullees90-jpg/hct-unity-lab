@@ -1,20 +1,30 @@
+import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import React from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
-import {Simulation,Download,steps} from '../components/Lab';
+import SiteDemo from '../components/SiteDemo';
+import {Materials,steps,useProgress} from '../components/Lab';
+
 export default function Home(){
-  return <Layout title="건설용 호이스트 움직이기" description="Unity로 건설용 호이스트의 층 호출과 정지 동작을 구현하는 한국어 실습">
-    <main className="labhome">
-      <div className="crumb">실습 홈 <span>/</span> 건설 시뮬레이션</div>
-      <section className="heroLab"><div className="intro">
-        <div className="subject"><i/> UNITY 실습 · 건설 시뮬레이션</div>
-        <h1>건설용 호이스트<br/>움직이기<span>.</span></h1>
-        <p>층 버튼을 누르면 어디에서 멈출까요?<br/>Unity에서 호이스트의 이동과 정지를 구현하고<br className="wide"/> 층별 운행 시간을 직접 측정해 보세요.</p>
-        <div className="meta"><span>초급</span><span>약 25분</span><span>Unity 6.0 LTS</span></div>
-        <Link className="primaryBtn" to="/guide/hoist/start/">실습 시작하기</Link>
-      </div><figure className="demoBox"><Simulation/><figcaption>층 버튼을 눌러 완성 동작을 확인하세요.</figcaption></figure></section>
-      <div className="lower"><section><h2>실습 순서</h2><ol className="courseList">{steps.map(([id,name,desc,min],i)=><li key={id}><Link to={'/guide/hoist/'+id+'/'}><b>{String(i+1).padStart(2,'0')}</b><div><strong>{name}</strong><p>{desc}</p></div><small>{min}</small></Link></li>)}</ol></section>
-      <aside className="materials"><h2>실습 파일</h2><p>시작 프로젝트로 실습한 뒤 완성본과 비교해 보세요.</p><Download/><Download solution/><hr/><h3>준비물</h3><p>Unity Hub · Unity 6.0 LTS 에디터<br/>C# 스크립트를 편집할 코드 편집기</p></aside></div>
-      <footer>HCT Unity Lab <span>건설 시뮬레이션 실습</span></footer>
-    </main></Layout>
+ const anchors=useBrokenLinks();anchors.collectAnchor('files');anchors.collectAnchor('course');
+ const [done]=useProgress(),next=steps.find(([id])=>!done.includes(id));
+ return <Layout title="굴삭기와 덤프트럭의 협력 강화학습" description="Unity ML-Agents로 터파기 현장을 만들고 두 장비의 협력 정책을 PPO로 학습하는 한국어 실습">
+ <main className="labhome">
+  <div className="sky"><section className="heroLab wrap">
+   <div className="intro">
+    <div className="eyebrow"><i/> UNITY ML-AGENTS <span>/</span> 건설 시뮬레이션</div>
+    <h1>굴삭기와 덤프트럭의<br/><em>협력 강화학습</em></h1>
+    <p>굴삭기가 흙을 파려면 트럭은 어디에 있어야 할까요?<br className="wide"/> Unity에서 터파기 현장을 만들고, 두 장비가 함께 일하는 방법을 학습시켜 보세요.</p>
+    <div className="buttons"><Link className="primaryBtn" to={'/guide/rl/'+(next?.[0]||'scenario')+'/'}>{done.length?(next?'이어서 실습하기':'다시 실습하기'):'실습 시작하기'} <span>→</span></Link><a href="#files" className="secondaryBtn">실습 자료 보기</a></div>
+   </div>
+   <SiteDemo/>
+  </section></div>
+  <div className="wrap lower">
+   <section id="course"><div className="courseHead"><h2>실습 과정</h2><span>{done.length} / {steps.length} 완료</span><progress value={done.length} max={steps.length} aria-label="완료한 단계"/></div>
+   <ol className="courseList">{steps.map(([id,name,desc],i)=><li key={id}><Link to={'/guide/rl/'+id+'/'}><b className={done.includes(id)?'done':''}>{done.includes(id)?'✓':'0'+(i+1)}</b><div><strong>{name}</strong><p>{desc}</p></div><span>›</span></Link></li>)}</ol>
+   <p className="note">완료한 단계는 현재 브라우저에 저장됩니다.</p></section>
+   <div><Materials/><p className="note">실습 기준 · Unity 2021.3 LTS, Windows 64비트<br/>웹에서 작업 순서를 확인하고 실제 학습은 PC에서 진행합니다.</p></div>
+  </div>
+  <footer className="wrap">HCT Unity Lab <span>Human-Centered Construction Technology Lab</span></footer>
+ </main></Layout>
 }

@@ -1,0 +1,95 @@
+---
+title: Unity와 ML-Agents 설치하기
+sidebar_label: 02. 개발 환경 설치
+description: Unity와 ML-Agents 설치하기 | Unity ML-Agents 터파기 협력 강화학습 실습
+---
+
+import {Check, Download} from '@site/src/components/Lab';
+
+**Windows 64비트와 명령 프롬프트(cmd)** 기준입니다. Unity는 장비와 현장을 시뮬레이션하고 Python은 장비의 정책을 학습합니다. 두 환경을 함께 준비합니다.
+
+## 1. 자료와 프로젝트 준비
+
+수업 자료의 `0807RL.zip`을 찾기 쉬운 폴더에 풉니다. 이 묶음에는 실습 재료가 들어 있습니다. Unity Hub에서는 새 프로젝트를 만드세요.
+
+| 압축을 푼 폴더의 항목 | 사용 시점 |
+| --- | --- |
+| `ml-agents-release_20.zip` | 지금 압축을 풀어 Unity 패키지 설치 |
+| `script` | 3단계에서 C# 네 파일 복사 |
+| `Artfabber-…zip` | 4단계에서 장비 모델 가져오기 |
+| `yaml/trainer_config.yaml` | 6단계에서 학습 설정 복사 |
+
+1. **Unity Hub → Installs → Install Editor**에서 Unity 2021.3 LTS를 준비합니다. 실습 화면은 2021.3.45f1 기준입니다. 필요하면 [Unity 버전 보관소](https://unity.com/releases/editor/archive)를 이용하세요.
+2. **Projects → New project → 3D (Built-In Render Pipeline)**를 선택합니다. 아래 예시는 프로젝트 폴더를 `C:\HCT\Excavation`으로 가정합니다.
+3. 빈 장면을 열고 **File → Save As**로 `Assets/Scenes/Excavation.unity`에 저장합니다.
+
+## 2. Unity에 패키지 두 개 추가
+
+`ml-agents-release_20.zip`을 압축 해제하고 그 폴더를 이동하지 마세요. 로컬 패키지 경로를 프로젝트가 계속 참조합니다.
+
+**Window → Package Manager → + → Add package from disk…**에서 다음 파일을 순서대로 하나씩 선택하세요.
+
+1. `com.unity.ml-agents/package.json`
+2. `com.unity.ml-agents.extensions/package.json`
+
+**In Project**에서 ML Agents `2.3.0-exp.3`와 ML Agents Extensions `0.6.1-preview`가 표시되면 Unity 쪽 준비가 끝났습니다.
+
+## 3. Python 학습기 설치
+
+:::info 어떤 버전을 선택하나요?
+환경 설정 강의안에는 Python용 ML-Agents 0.26.0과 NumPy 1.23.5가 기재되어 있습니다. 여기서는 ZIP에 들어 있는 [Release 20](https://github.com/Unity-Technologies/ml-agents/releases/tag/release_20)에 맞춰 [mlagents 0.30.0](https://pypi.org/project/mlagents/0.30.0/)과 **NumPy 1.21.2**를 새 가상 환경에 설치합니다. 기존 수업 환경과 섞지 마세요.
+:::
+
+[Python 3.9.13](https://www.python.org/downloads/release/python-3913/)의 Windows installer (64-bit)를 사용한 예입니다. 설치 시 Python Launcher를 포함합니다. 설치 목록을 아래에서 받아 프로젝트 루트의 `Assets` 폴더 옆에 놓으세요.
+
+<Download/>
+
+cmd에서 프로젝트 폴더로 옮긴 후 명령을 한 줄씩 실행합니다. 첫 줄은 자신의 경로에 맞게 바꾸세요.
+
+```bash
+cd /d "C:\HCT\Excavation"
+py -3.9 --version
+py -3.9 -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements-win.txt
+```
+
+<details>
+<summary>설치 항목을 직접 확인하려면</summary>
+
+```text title="requirements-win.txt"
+mlagents==0.30.0
+mlagents-envs==0.30.0
+torch==2.0.1
+numpy==1.21.2
+protobuf==3.20.1
+onnx==1.12.0
+tensorboard==2.13.0
+setuptools==69.5.1
+six==1.17.0
+```
+
+PyTorch는 Windows용으로 지정했습니다. macOS와 Linux에는 다른 버전 의존성이 적용됩니다.
+
+</details>
+
+## 4. 설치 확인
+
+```bash
+python -m pip check
+python -m pip show mlagents mlagents-envs torch numpy onnx protobuf
+mlagents-learn --help
+```
+
+**완료 기준** · 패키지 충돌이 없고 마지막 명령에 학습 옵션이 표시됩니다. 새 cmd 창에서는 매번 프로젝트 폴더에서 `.venv\Scripts\activate`를 실행하세요.
+
+<details>
+<summary>py 또는 mlagents-learn을 찾을 수 없을 때</summary>
+
+`py -0p`로 설치된 Python 경로를 확인합니다. `py` 자체를 찾지 못하면 Python Launcher 설치 여부를 먼저 확인합니다. 가상 환경 활성화 후 `where python`의 첫 경로에 `.venv`가 포함되어야 합니다.
+
+</details>
+
+참고 자료 · 실습 전 환경셋팅 2~15쪽, 강화학습 실습 21~22쪽, Release 20 패키지의 설치 안내
+
+<Check id="setup"/>
