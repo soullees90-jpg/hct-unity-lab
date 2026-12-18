@@ -3,7 +3,7 @@ import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 import InspectionArt from '../components/g1/InspectionArt';
-import {lessons,Tabs,Kit,useG1} from '../components/g1/Course';
+import {lessons,Tabs,useG1} from '../components/g1/Course';
 export default function G1Home(){
  const anchors=useBrokenLinks();anchors.collectAnchor('course');anchors.collectAnchor('kit');
  const [done]=useG1(),next=lessons.find(([id])=>!done.includes(id));
@@ -23,7 +23,7 @@ export default function G1Home(){
   </section>
   <div><aside className="materials" id="kit"><h2>수업 준비</h2><p>1~4단계는 브라우저에서 진행합니다. 5~6단계는 Unity 2021.3과 ML-Agents Release 20이 필요합니다.</p>
    <ul>{[['C#','G1 검측 장면','로봇 모형과 검측 환경 자동 생성'],['PPO','학습 설정','G1Inspector 정책과 평가 모드'],['CSV','실험 기록표','위치별 누락과 행동 수 비교']].map(([ext,name,desc])=><li key={name}><span className="ext ZIP">{ext}</span><div><b>{name}</b><small>{desc}</small></div></li>)}</ul>
-   <Kit/><Link to="/guide/g1/unity/">Unity 설치와 실행 안내 →</Link>
+   <p>실습 키트와 기록표는 수업에서 별도로 받으세요.</p><Link to="/guide/g1/unity/">Unity 설치와 실행 안내 →</Link>
   </aside><p className="note">실물 로봇 없이 진행할 수 있습니다. 그림과 센서값은 교육용이며 실제 시공 판정 기준과 구분합니다.</p></div>
   </div>
   <footer className="wrap">HCT Unity Lab <span>Human-Centered Construction Technology Lab</span></footer></main>

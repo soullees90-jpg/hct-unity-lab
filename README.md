@@ -32,7 +32,6 @@ npm start
 
 ## G1 검측 실습
 
-[웹 수업](https://soullees90-jpg.github.io/hct-unity-lab/g1/)은 docs/g1, src/pages/g1.jsx, src/components/g1에서 편집합니다. Unity 소스는 unity/G1에 있습니다. 시뮬레이션 교육용이며 실제 장비를 제어하지 않습니다.
+[웹 수업](https://soullees90-jpg.github.io/hct-unity-lab/g1/)은 docs/g1, src/pages/g1.jsx, src/components/g1에서 편집합니다. Unity 실습 키트와 실험 기록표는 수업을 통해 따로 배포합니다. 시뮬레이션 교육용이며 실제 장비를 제어하지 않습니다.
 
 - 브라우저 환경과 정책 검증은 저장소에서 `node scripts/check-g1.mjs`를 실행합니다.
-- Unity 소스나 설치 목록을 변경했다면 `python scripts/g1-package.py`로 키트와 CSV를 다시 생성한 뒤 사이트를 빌드합니다.

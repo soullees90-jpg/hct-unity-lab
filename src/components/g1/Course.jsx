@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from '@docusaurus/Link';
-import {Download,useProgress} from '../Lab';
+import {useProgress} from '../Lab';
 export const lessons=[
  ['mission','검측 임무 정의하기','타설 전 벽체에서 무엇을 촬영하고 무엇을 기록할지 정합니다.'],
  ['practice','G1을 움직여 직접 검측하기','가림막을 피해 세 구역을 촬영하고 검측 기록을 만듭니다.'],
@@ -17,7 +17,4 @@ export function Done({id}){
 }
 export function Tabs({second=false}){
  return <div className="courseTabs"><nav className="wrap" aria-label="실습 과정 선택"><Link className={!second?'selected':''} to="/"><i>01</i>굴삭기·덤프트럭</Link><Link className={second?'selected':''} to="/g1/"><i>02</i>G1 휴머노이드 검측</Link></nav></div>
-}
-export function Kit(){
- return <div className="gKit"><Download name="HCT-G1-Inspection.zip" label="Unity 실습 키트 받기"/><Download name="G1-worksheet.csv" label="실험 기록표 받기"/></div>
 }
