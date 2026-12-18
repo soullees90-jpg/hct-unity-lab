@@ -11,14 +11,14 @@ export const steps=[
  ['training','PPO 학습 실행하기','두 정책의 설정을 확인하고 Unity와 학습기를 연결합니다.'],
  ['results','TensorBoard로 결과 해석하기','보상과 에피소드 길이를 비교하고 실패 원인을 찾습니다.']
 ];
-const key='hct-rl-01:';
-export function useProgress(){
+const key="hct-rl-01:";
+export function useProgress(list=steps, storageKey=key){
  const [done,update]=useState([]);
  useEffect(()=>{
-  function sync(){try{update(steps.filter(([id])=>localStorage.getItem(key+id)==='1').map(s=>s[0]))}catch{}}
+  function sync(){try{update(list.filter(([id])=>localStorage.getItem(storageKey+id)==='1').map(s=>s[0]))}catch{}}
   sync();window.addEventListener('storage',sync);return ()=>window.removeEventListener('storage',sync)
- },[]);
- return [done,(id)=>{const next=!done.includes(id);try{localStorage.setItem(key+id,next?'1':'0')}catch{} update(next?[...done,id]:done.filter(k=>k!==id))}];
+ },[list,storageKey]);
+ return [done,(id)=>{const next=!done.includes(id);try{localStorage.setItem(storageKey+id,next?'1':'0')}catch{} update(next?[...done,id]:done.filter(k=>k!==id))}];
 }
 export function Check({id}){
  const [done,toggle]=useProgress(),checked=done.includes(id);

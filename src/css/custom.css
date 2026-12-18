@@ -80,3 +80,32 @@ progress::-webkit-progress-bar{background:#e7edf6}progress::-webkit-progress-val
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .exitTest{border:1px solid #dae4f6;background:#f6f9ff;border-radius:14px;margin:24px 0;padding:24px 12px;text-align:center}.elevations{display:flex;justify-content:center;align-items:flex-end;padding:0 5px}
 .elevations>div{background:#56708e;font-size:.94rem;border-radius:5px 5px 0 0;line-height:1.6;padding:9px 0;color:white;font-weight:700;width:24%;max-width:120px;transition:height .3s}.elevations>div:first-child{background:#a35d31}.elevations span{width:11%;max-width:52px;align-self:center;color:#1a7a5d;font-size:1.45rem;font-weight:700}.elevations .blocked{color:#c33b32}.exitTest p{font-size:.95rem;margin:17px 0 10px}.exitTest button{background:var(--blue);border-radius:8px;padding:8px 15px;color:#fff;font-weight:650;font-size:.93rem}
+
+.courseTabs{background:#fff;border-bottom:1px solid #dbe5f2}.courseTabs nav{display:flex;gap:28px}
+.courseTabs a{display:flex;align-items:center;padding:13px 0 10px;border-bottom:3px solid transparent;gap:10px;color:#63738c;font-size:.94rem;font-weight:650;text-decoration:none}
+.courseTabs .selected,.courseTabs a:hover{border-bottom-color:var(--blue);color:var(--blue)}
+.courseTabs i{font-style:normal;font-size:.75rem;color:inherit;background:#edf3ff;padding:0 6px;border-radius:5px}
+.gArt{width:100%;height:auto;max-width:605px;justify-self:center;align-self:center}
+.gHome .sky{background:linear-gradient(109deg,#f7fbff,#e4f2f6)}.gHome .intro em,.gHome .eyebrow{color:#04736b}
+.gHome .primaryBtn,.gHome .eyebrow i{background:#05766e}.gHome .primaryBtn:hover{background:#025c55}
+.gKit{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.gKit a{font-size:.92rem;min-height:44px}.gKit a:first-child{background:#05766e;color:white}
+.materials .gKit{margin:0}.gHome .courseList b{background:#e0f5f3;color:#08635e}
+.gSim{margin:21px auto;border:1px solid #ccd7e7;border-radius:14px;overflow:hidden;background:#f5f8fc;line-height:1.5;max-width:720px}
+.gSim button,.gSim select{border:1px solid #ccd7e7;border-radius:7px;cursor:pointer;background:white;color:#183456;line-height:1.4;font-size:.88rem;font-family:inherit;padding:9px 12px;font-weight:600}
+.gSim button:hover:not(:disabled){border-color:#136867;color:#08615e;background:#effdfa}
+.gSim button.teal{background:#04746a;color:white;border-color:#04746a}
+.gSim button:disabled{cursor:default;opacity:.54}
+.gSim label{font-size:.86rem;font-weight:650}.gSim select{padding:7px 5px}
+.trainBox,.selectors,.gBottom{padding:14px 18px}.trainBox{background:#e6f5f3}.trainBox p{font-size:.87rem;margin:14px 0 0}
+.trainButtons,.scores,.selectors,.readout,.evidence,.gBottom{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.scores,.selectors,.gBottom{justify-content:space-between}.scores{margin-top:15px;font-size:.88rem}.scores b{display:block;font-size:1.1rem;color:#01635c}
+.sitePlan{display:block;width:100%;max-height:345px;background:#10213b}
+.readout{background:#1a324e;color:#e2f0ff;justify-content:space-between;padding:10px 20px;font-size:.89rem;font-variant-numeric:tabular-nums}.readout b{color:#58e9c7}
+.gFeedback{font-size:.96rem;padding:15px 18px 12px;line-height:1.6}
+.gControls{display:grid;grid-template-columns:repeat(5,1fr);padding:0 14px;gap:6px}
+.gControls button{padding:9px 2px;font-size:.82rem}.gControls button span{display:block;font-size:20px}
+.evidence{padding:15px;gap:6px;border-bottom:1px solid var(--line)}.evidence>div{flex:1;font-size:.82rem;background:#fff;border:1px solid var(--line);border-radius:7px;padding:8px}
+.evidence span{color:#087361}.evidence b{margin-right:3px}.evidence .alertText{color:#a94400;font-weight:bold}
+@media(max-width:660px){.courseTabs nav{gap:12px;justify-content:space-between}.courseTabs a{font-size:.82rem;gap:5px}.courseTabs i{font-size:.68rem;padding:0 4px}
+.gArt{max-width:420px;margin-top:16px}.gControls{padding:0 7px;gap:4px}.gControls button{font-size:.75rem}.readout,.trainBox,.gBottom,.selectors{padding:11px 9px;gap:6px}.selectors button,.selectors label,.selectors select,.gBottom button,.trainButtons button,.readout{font-size:.76rem}.selectors button{padding:8px 6px}.evidence{padding:10px 7px;align-items:stretch}.evidence b{display:block}.evidence>div{font-size:.76rem}.trainButtons{gap:5px}.trainButtons button{padding:8px}.scores{font-size:.78rem}.gFeedback{font-size:.89rem;padding:12px}.gKit a{width:100%}}
+@media(max-width:370px){.courseTabs i{display:none}.selectors>*{font-size:.72rem}.gControls button{font-size:.7rem}}

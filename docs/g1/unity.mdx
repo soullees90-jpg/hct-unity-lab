@@ -1,0 +1,60 @@
+---
+title: Unity에 검측 현장 만들기
+sidebar_label: 05. Unity 장면 구축
+description: Unity에 검측 현장 만들기 | HCT G1 휴머노이드 철근 검측 실습
+---
+
+import {Done,Kit} from '@site/src/components/g1/Course';
+import {Quiz,Download} from '@site/src/components/Lab';
+
+
+**준비물** · Windows 64비트 PC, Unity 2021.3 LTS, ML-Agents Release 20. 이 실습 키트는 새 3D 프로젝트에 추가하는 소스 묶음입니다. 별도의 G1 모델이나 기존 터파기 강의 원본은 필요하지 않습니다.
+
+<Kit/>
+
+## 1. 프로젝트 만들기
+
+1. Unity Hub에서 **New project → 3D (Built-In Render Pipeline)**를 선택합니다. 예시는 `C:\HCT\G1Lab`을 사용합니다.
+2. [Unity ML-Agents Release 20](https://github.com/Unity-Technologies/ml-agents/releases/tag/release_20)에서 **Source code (zip)**을 받아 프로젝트 밖에 풉니다. 압축을 푼 폴더는 이후에도 그대로 둡니다.
+3. Unity의 **Window → Package Manager → + → Add package from disk…**에서 `com.unity.ml-agents/package.json`을 선택합니다. In Project에 ML Agents `2.3.0-exp.3`가 있는지 확인합니다. 이 과정에는 Extensions가 필요하지 않습니다.
+
+## 2. 키트를 넣고 장면 생성하기
+
+1. 키트를 풀고 그 안의 `Assets`와 `requirements-win.txt`를 프로젝트 루트로 복사합니다. 기존 Assets에 내용을 합칩니다. `Assets/Assets`가 생기면 한 단계 위로 옮깁니다.
+2. Unity로 돌아와 컴파일이 끝나면 상단의 **HCT → G1 → Create Inspection Scene**을 선택합니다. 기존 장면에 저장할 변경 사항이 있다면 먼저 저장하세요.
+3. 생성된 장면에서 **G1 Inspector**를 선택합니다. Play를 누르면 바닥, 철근, 가림막, 로봇 모형이 생성됩니다.
+
+| Inspector 항목 | 자동 설정값 |
+| --- | --- |
+| Behavior Name | G1Inspector |
+| Vector Observation / Space Size | 12 |
+| Continuous Actions | 0 |
+| Discrete Branches / Branch 0 Size | 1 / 5 |
+| Behavior Type | Heuristic Only |
+| Max Step | 0 |
+
+Max Step 0은 별도의 16회 행동 제한을 사용하기 위한 설정입니다. 스크립트가 `RequestDecision()`을 호출하므로 Decision Requester는 추가하지 마세요.
+
+## 3. 수동 동작 확인
+
+Game 창의 **Capture**를 눌러 `Occluded`가 표시되는지 확인합니다. Reset을 누른 뒤 아래 순서를 따라갑니다.
+
+```text
+Move L → Capture → Turn R → Capture → Move R → Capture
+```
+
+세 구역의 기록이 나타나고 Actions 6/16, Reward 4.88, Complete가 표시되면 수동 실습이 끝납니다. Play를 끕니다.
+
+<details>
+<summary>HCT 메뉴나 장면이 보이지 않는 경우</summary>
+
+- Console의 첫 번째 빨간 오류를 확인합니다. `Unity.MLAgents`를 찾지 못하면 패키지 등록부터 다시 확인합니다.
+- `Assets/HCT/Editor/G1InspectionBuilder.cs`가 있는지 확인합니다. 스크립트 오류가 남아 있으면 메뉴가 나타나지 않을 수 있습니다.
+- 생성 직후에는 카메라와 에이전트가 보입니다. 현장 모형은 **Play**에서 생성됩니다.
+- 하단 버튼이 없으면 Behavior Type을 Heuristic Only로 바꾸고 다시 재생하세요.
+
+</details>
+
+**코드 읽기** · `G1Task.cs`는 관측과 보상, `G1Inspector.cs`는 학습기 연결, `G1View.cs`는 장면 표시를 담당합니다. 이동은 관측 지점 사이의 이산 전환으로 처리합니다.
+
+<Done id="unity"/>

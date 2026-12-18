@@ -1,3 +1,4 @@
+import {Tabs} from "../components/g1/Course";
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import React from 'react';
 import Layout from '@theme/Layout';
@@ -9,7 +10,7 @@ export default function Home(){
  const anchors=useBrokenLinks();anchors.collectAnchor('files');anchors.collectAnchor('course');
  const [done]=useProgress(),next=steps.find(([id])=>!done.includes(id));
  return <Layout title="굴삭기와 덤프트럭의 협력 강화학습" description="Unity ML-Agents로 터파기 현장을 만들고 두 장비의 협력 정책을 PPO로 학습하는 한국어 실습">
- <main className="labhome">
+ <main className="labhome"><Tabs/>
   <div className="sky"><section className="heroLab wrap">
    <div className="intro">
     <div className="eyebrow"><i/> UNITY ML-AGENTS <span>/</span> 건설 시뮬레이션</div>

@@ -1,0 +1,86 @@
+---
+title: PPO 학습과 모델 평가하기
+sidebar_label: 06. PPO 학습과 평가
+description: PPO 학습과 모델 평가하기 | HCT G1 휴머노이드 철근 검측 실습
+---
+
+import {Done,Kit} from '@site/src/components/g1/Course';
+import {Quiz,Download} from '@site/src/components/Lab';
+
+
+웹에서 학습한 Q표는 비교 대상으로 남겨 두고 Unity에서는 신경망 정책을 새로 학습합니다. **PPO**는 모은 경험으로 정책을 개선하면서 한 번에 행동 확률이 지나치게 바뀌지 않도록 제한합니다.
+
+## 1. 학습 환경 준비
+
+수업용 예시는 [Python 3.9.13](https://www.python.org/downloads/release/python-3913/) Windows 64비트와 Release 20용 `mlagents 0.30.0` 조합입니다. 실습 키트의 설치 목록을 프로젝트 루트에 둡니다. 명령 프롬프트(cmd)에서 첫 경로를 본인의 프로젝트로 바꾸세요.
+
+```bash
+cd /d "C:\HCT\G1Lab"
+py -3.9 -m venv .venv
+.venv\Scripts\activate
+python -m pip install -r requirements-win.txt
+python -m pip check
+mlagents-learn --help
+```
+
+## 2. Unity와 학습기 연결
+
+1. Unity의 Play를 끄고 **G1 Inspector → Behavior Parameters**에서 Behavior Type을 **Default**, Model을 **None**으로 설정합니다. 장면을 저장합니다.
+2. 앞서 사용한 cmd에서 다음을 실행합니다.
+
+```bash
+mlagents-learn "Assets\Config\g1.yaml" --run-id=g1_wall_01 --seed=42
+```
+
+3. `Listening on port 5004`가 나오면 Unity의 **Play**를 누릅니다. `G1Inspector`가 인식되는지 확인합니다. 학습 중에는 수동 버튼이 사라집니다.
+
+| 설정 | 기본값 | 이번 실습에서의 의미 |
+| --- | ---: | --- |
+| max_steps | 150,000 | 전체 학습 경험 수 목표 |
+| buffer_size | 2,048 | 한 차례 정책 갱신에 모을 경험 |
+| batch_size | 128 | 한 번에 사용할 경험 수 |
+| num_epoch | 3 | 수집한 경험을 반복해 학습하는 횟수 |
+| gamma | 0.95 | 미래 보상의 할인율 |
+| summary_freq | 2,000 | 로그 요약 간격 |
+
+학습 중에는 출발 지점, 가림 위치, 간격이 넓은 구역을 무작위로 바꿉니다. 180mm 구역이 없는 경우도 포함합니다. 임무는 모든 구역을 확인하는 것이므로 간격 값은 행동 선택에 쓰지 않습니다.
+
+## 3. 학습 그래프 해석하기
+
+같은 프로젝트에서 새 cmd 창을 열고 실행합니다.
+
+```bash
+cd /d "C:\HCT\G1Lab"
+.venv\Scripts\activate
+tensorboard --logdir results
+```
+
+출력된 주소를 브라우저에서 열고 지표를 함께 살펴봅니다.
+
+| 지표 | 확인할 내용 |
+| --- | --- |
+| Inspection/Success | 제한 안에 세 곳을 기록한 비율 |
+| Inspection/Coverage | 기록한 구역 수를 3으로 나눈 값의 평균 |
+| Inspection/InvalidActions | 가림, 중복, 경계 위반 등의 평균 횟수 |
+| Inspection/Decisions | 에피소드당 평균 행동 수 |
+| Environment/Cumulative Reward | 행동 비용과 완료 보너스를 합친 보상 추세 |
+
+성공률이 낮다면 먼저 검측 누락을 줄입니다. 성공률이 비슷해진 뒤에 행동 수를 비교하세요.
+
+## 4. ONNX 정책을 아홉 조건에서 시험하기
+
+1. 학습이 종료되거나 cmd에서 **Ctrl+C**로 중단한 뒤 모델 저장이 끝날 때까지 기다립니다. Unity의 Play를 끕니다.
+2. `results/g1_wall_01` 아래에서 `G1Inspector.onnx`를 찾아 `Assets/Models`로 복사합니다. 폴더가 없으면 만듭니다.
+3. G1 Inspector의 Model에 해당 모델을 연결하고 Behavior Type을 **Inference Only**로 바꿉니다.
+4. Play를 누르면 출발점과 가림 위치를 바꾼 아홉 시험을 자동 수행합니다. 아홉 번째 결과에서 멈춥니다. Unity Console에서 `G1_EVAL`을 검색하고 기록표에 결과를 옮깁니다.
+
+<details>
+<summary>학습을 다시 실행하려면</summary>
+
+Model을 비우고 Behavior Type을 Default로 되돌립니다. 체크포인트가 있는 실험은 동일한 명령 끝에 `--resume`을 추가합니다. 새 비교 실험은 `g1_wall_02`처럼 다른 이름을 사용하세요. 결과가 덮어써지지 않도록 구분합니다.
+
+</details>
+
+**완료 기준** · 누적 보상, 완료율, 행동 수를 함께 설명하고 각 조건의 누락 여부를 확인합니다. PPO와 웹의 Q 학습은 서로 다른 알고리즘과 학습량을 사용하므로 같은 결과를 전제하지 않습니다.
+
+<Done id="ppo"/>
